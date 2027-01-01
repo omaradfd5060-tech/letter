@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرامي | رسالة خاصة ليكي ❤️</title>
+  <!-- خط الرقعة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #16060d;
+      --bg-mid: #2c0b1a;
+      --rose-gold: #f3c6b6;
+      --rose-glow: #ff4d7d;
+      --gold: #e6b97a;
+      --card-bg: rgba(34, 9, 20, 0.82);
+      --border-soft: rgba(243, 198, 182, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Aref Ruqaa', serif !important;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3d0e24 0%, var(--bg-mid) 40%, var(--bg-dark) 100%);
+      color: #fff5f2;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 72px 20px 20px;
+    }
+
+    /* اسم مرامي فوق على اليمين */
+    .top-brand-name {
+      position: fixed;
+      top: 18px;
+      right: 26px;
+      z-index: 20;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--rose-gold);
+      text-shadow: 0 0 18px rgba(255, 77, 125, 0.6), 0 2px 6px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* خلفية النجوم والبتلات */
+    .stars, .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff2d6;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: twinkle 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 0.95; transform: scale(1.4); }
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      font-size: 18px;
+      opacity: 0.65;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 32px 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 77, 125, 0.14);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    h1 { font-size: 2.3rem; }
+    h2 { font-size: 1.7rem; }
+
+    .subtitle {
+      text-align: center;
+      color: #f4d6dc;
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 3, 9, 0.65);
+      color: #fff;
+      font-size: 1.2rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--rose-glow);
+      box-shadow: 0 0 18px rgba(255, 77, 125, 0.28);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+      line-height: 1.7;
+    }
+
+    .messages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .msg-card-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(243, 198, 182, 0.2);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #c93765, #ff6b93);
+      color: #fff;
+      padding: 2px 12px;
+      border-radius: 99px;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #b82958, #ff4d7d, #e6a98a);
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 28px rgba(255, 77, 125, 0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 77, 125, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .link-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(230, 185, 122, 0.09);
+      border: 1px dashed var(--gold);
+      display: none;
+      text-align: center;
+    }
+
+    .link-box input {
+      margin: 12px 0;
+      direction: ltr;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border-soft);
+      color: var(--rose-gold);
+      font-size: 1.2rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* شاشة القفل */
+    .lock-view {
+      text-align: center;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .wax-seal {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff6c96, #9b133d 70%, #5e0823 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 0 35px rgba(255, 77, 125, 0.55), inset 0 0 12px rgba(0, 0, 0, 0.35);
+      animation: pulseSeal 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .pass-hint {
+      margin-top: 10px;
+      color: var(--rose-gold);
+      font-size: 1.25rem;
+      opacity: 0.95;
+    }
+
+    .error-msg {
+      color: #ff9bb3;
+      font-size: 1.15rem;
+      margin-top: 10px;
+      min-height: 26px;
+    }
+
+    /* شاشة الورد والـ 7 علامات */
+    .rose-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      border-radius: 26px;
+      background: radial-gradient(circle at center, rgba(190, 42, 85, 0.35), rgba(20, 4, 12, 0.95) 75%);
+      border: 1px solid rgba(243, 198, 182, 0.25);
+      overflow: hidden;
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-bouquet {
+      font-size: 11rem;
+      filter: drop-shadow(0 0 35px rgba(255, 77, 125, 0.55));
+      user-select: none;
+      animation: floatBouquet 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBouquet {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .marker {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--rose-gold);
+      background: radial-gradient(circle at 30% 30%, #ff5c8a, #8d1339);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(255, 77, 125, 0.65);
+      transition: transform 0.25s, background 0.25s, opacity 0.25s;
+      animation: pulseMarker 2s infinite alternate;
+    }
+
+    .marker:hover {
+      transform: scale(1.18);
+    }
+
+    .marker.opened {
+      background: linear-gradient(135deg, #d4a36a, #f3d2a2);
+      color: #3a0d1c;
+      border-color: #fff5e6;
+      animation: none;
+      opacity: 0.92;
+    }
+
+    @keyframes pulseMarker {
+      from { box-shadow: 0 0 12px rgba(255, 77, 125, 0.45); }
+      to { box-shadow: 0 0 28px rgba(255, 130, 165, 0.95); }
+    }
+
+    .progress-text {
+      text-align: center;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    /* نافذة الرسالة الصغيرة */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 2, 6, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #320c1d, #18050d);
+      border: 1px solid var(--rose-gold);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 77, 125, 0.3);
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-card p {
+      font-size: 1.55rem;
+      line-height: 1.85;
+      color: #fff3f6;
+      margin: 16px 0 22px;
+    }
+
+    /* الرسالة الكبيرة */
+    .final-letter {
+      text-align: center;
+      padding: 24px 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 185, 122, 0.35);
+      line-height: 2;
+    }
+
+    .final-letter p {
+      font-size: 1.65rem;
+      color: #fff4f7;
+      white-space: pre-wrap;
+      margin-bottom: 24px;
+    }
+
+    .signature {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 520px) {
+      .top-brand-name {
+        top: 14px;
+        right: 18px;
+        font-size: 1.85rem;
+      }
+      .rose-stage { height: 360px; }
+      .center-bouquet { font-size: 8.5rem; }
+      .marker { width: 46px; height: 46px; font-size: 1.15rem; }
+      h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- اسم مرامي فوق على اليمين بخط الرقعة -->
+  <div class="top-brand-name">مرامي</div>
+
+  <div class="stars" id="stars"></div>
+  <div class="petals" id="petals"></div>
+
+  <!-- 1. وضع الإعداد (يظهر فقط لك قبل توليد اللينك) -->
+  <div class="container hidden" id="creatorView">
+    <h1>إعداد هديتك الرومانسية 🌹</h1>
+    <p class="subtitle">اكتب الباسورد والـ 7 رسايل الصغيرة ورسالتك الكبيرة وبعدها ولّد اللينك وابعتهولها</p>
+
+    <div class="field-group">
+      <label for="cfgPassword">الباسورد (تاريخ تعارفكم):</label>
+      <input type="text" id="cfgPassword" value="02/01/2026" placeholder="مثال: 02/01/2026" />
+    </div>
+
+    <label>الـ 7 رسائل الصغيرة:</label>
+    <div class="messages-grid" id="creatorMessagesGrid"></div>
+
+    <div class="field-group">
+      <label for="cfgFinalMessage">الرسالة الكبيرة اللي بتظهر في الآخر:</label>
+      <textarea id="cfgFinalMessage" rows="5">كل يوم بيعدي وإنتي معايا بتأكد إنك أجمل صدفة حصلتلي في حياتي... بحبك أكتر من أي كلام يتقال، ومش عايز غير إنك تفضلي جنبي طول العمر.</textarea>
+    </div>
+
+    <div class="field-group">
+      <label for="cfgSenderName">اسمك (توقيعك تحت الرسالة):</label>
+      <input type="text" id="cfgSenderName" placeholder="اكتب اسمك هنا" value="حبيبك" />
+    </div>
+
+    <button class="btn" id="generateLinkBtn">توليد لينك الهدية 💌</button>
+
+    <div class="link-box" id="linkBox">
+      <p style="font-size: 1.25rem; color: var(--gold);">تم تجهيز لينك الهدية بنجاح! انسخه وابعتهولها:</p>
+      <input type="text" id="generatedUrl" readonly />
+      <div>
+        <button class="btn-secondary" id="copyLinkBtn">نسخ اللينك 📋</button>
+        <button class="btn-secondary" id="openGiftBtn">فتح الهدية الآن ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. شاشة القفل بالباسورد -->
+  <div class="container lock-view hidden" id="lockView">
+    <div class="wax-seal">💌</div>
+    <h1>مفاجأة خاصة ليكي</h1>
+    <p class="subtitle">في كلام من القلب مستنيكي جوه...</p>
+
+    <div class="field-group">
+      <input type="password" id="passwordInput" placeholder="••••••" style="text-align: center; font-size: 1.5rem;" />
+      <p class="pass-hint">اكتبي الباس يقلب بابا</p>
+    </div>
+
+    <button class="btn" id="unlockBtn">افتحي الرسالة ❤️</button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- 3. شاشة الورد والـ 7 علامات -->
+  <div class="container hidden" id="roseView">
+    <h1>سبع رسايل من قلبي ليكي 🌹</h1>
+    <p class="subtitle">اضغطي على كل علامة حوالين الورد عشان تقري اللي مستخبي فيها</p>
+    <div class="progress-text" id="progressText">فتحتي 0 من 7 رسايل</div>
+
+    <div class="rose-stage" id="roseStage">
+      <div class="center-bouquet">💐</div>
+      <!-- الـ 7 علامات بتتحط هنا بالجافاسكريبت -->
+    </div>
+  </div>
+
+  <!-- 4. شاشة الرسالة الكبيرة -->
+  <div class="container hidden" id="finalView">
+    <h1>من قلبي ليكي ❤️</h1>
+    <div class="final-letter">
+      <p id="finalLetterText"></p>
+      <div class="signature" id="finalSignature"></div>
+    </div>
+  </div>
+
+  <!-- نافذة عرض الرسالة الصغيرة -->
+  <div class="modal-overlay" id="msgModal">
+    <div class="modal-card">
+      <h2 id="modalTitle">رسالة رقم 1</h2>
+      <p id="modalBody"></p>
+      <button class="btn" id="closeModalBtn">حفظتها في قلبي ✨</button>
+    </div>
+  </div>
+
+  <script>
+    // رسائل افتراضية لسهولة البداية
+    const defaultShortMessages = [
+      "أول ما شوفتك عرفت إن يومي بقى ليه طعم تاني.",
+      "ضحكتك هي أحلى حاجة ممكن أسمعها وتفصلني عن الدنيا.",
+      "وجودك جنبي مخليني دايماً مطمن ومبسوط.",
+      "بحب تفاصيلك الصغيرة اللي ممكن محدش غيري ياخد باله منها.",
+      "كل ذكرى لينا سوا محفوظة في قلبي كأنها لسه حاصلة دلوقتي.",
+      "إنتي مش بس حبيبتي، إنتي صاحبتي وسندي وأقرب حد ليا.",
+      "وعد مني إني أفضل أحاول أسعدك وأخليكي دايماً فخورة بينا."
+    ];
+
+    // أماكن الـ 7 علامات حوالين الورد
+    const markerPositions = [
+      { top: "12%", left: "50%" },
+      { top: "24%", left: "20%" },
+      { top: "24%", left: "80%" },
+      { top: "52%", left: "12%" },
+      { top: "52%", left: "88%" },
+      { top: "80%", left: "28%" },
+      { top: "80%", left: "72%" }
+    ];
+
+    let giftData = null;
+    let openedSet = new Set();
+
+    // خلفية النجوم والبتلات
+    function createAmbience() {
+      const stars = document.getElementById("stars");
+      for (let i = 0; i < 55; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.animationDelay = Math.random() * 3 + "s";
+        s.style.animationDuration = (2 + Math.random() * 3) + "s";
+        stars.appendChild(s);
+      }
+
+      const petals = document.getElementById("petals");
+      const symbols = ["🌸", "🌹", "✨", "❤️"];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDuration = (9 + Math.random() * 10) + "s";
+        p.style.animationDelay = Math.random() * 8 + "s";
+        petals.appendChild(p);
+      }
+    }
+
+    // تشفير وفك تشفير البيانات داخل اللينك (يدعم العربي بالكامل)
+    function encodeData(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = "";
+      bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeData(str) {
+      try {
+        let base64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (base64.length % 4) base64 += "=";
+        const binary = atob(base64);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // رسم خانات الـ 7 رسائل في وضع الإعداد
+    function renderCreatorForm() {
+      const grid = document.getElementById("creatorMessagesGrid");
+      grid.innerHTML = "";
+      for (let i = 0; i < 7; i++) {
+        const card = document.createElement("div");
+        card.className = "msg-card-input";
+        card.innerHTML = `
+          <span class="badge">رسالة رقم ${i + 1}</span>
+          <textarea id="shortMsg${i}" rows="3" placeholder="اكتب الرسالة رقم ${i + 1} هنا...">${defaultShortMessages[i]}</textarea>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function showView(id) {
+      ["creatorView", "lockView", "roseView", "finalView"].forEach((v) => {
+        document.getElementById(v).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    // توليد اللينك
+    document.getElementById("generateLinkBtn").addEventListener("click", () => {
+      const password = document.getElementById("cfgPassword").value.trim();
+      const finalMsg = document.getElementById("cfgFinalMessage").value.trim();
+      const sender = document.getElementById("cfgSenderName").value.trim();
+      const messages = [];
+
+      for (let i = 0; i < 7; i++) {
+        messages.push(document.getElementById(`shortMsg${i}`).value.trim() || defaultShortMessages[i]);
+      }
+
+      if (!password) {
+        alert("من فضلك اكتب الباسورد الأول");
+        return;
+      }
+
+      const payload = {
+        p: password,
+        m: messages,
+        f: finalMsg || "بحبك جداً ❤️",
+        s: sender || "حبيبك"
+      };
+
+      const encoded = encodeData(payload);
+      const baseUrl = window.location.href.split("#")[0];
+      const fullUrl = `${baseUrl}#gift=${encoded}`;
+
+      document.getElementById("generatedUrl").value = fullUrl;
+      document.getElementById("linkBox").style.display = "block";
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const input = document.getElementById("generatedUrl");
+      input.select();
+      navigator.clipboard.writeText(input.value).then(() => {
+        const btn = document.getElementById("copyLinkBtn");
+        btn.textContent = "تم النسخ بنجاح ✅";
+        setTimeout(() => (btn.textContent = "نسخ اللينك 📋"), 2000);
+      });
+    });
+
+    document.getElementById("openGiftBtn").addEventListener("click", () => {
+      window.location.href = document.getElementById("generatedUrl").value;
+      window.location.reload();
+    });
+
+    // التحقق من الباسورد
+    function tryUnlock() {
+      const entered = document.getElementById("passwordInput").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+      if (entered === giftData.p) {
+        errorMsg.textContent = "";
+        buildRoseStage();
+        showView("roseView");
+      } else {
+        errorMsg.textContent = "الباسورد غلط.. جربي تاني يقلب بابا ❤️";
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
+    document.getElementById("passwordInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryUnlock();
+    });
+
+    // بناء الـ 7 علامات على شاشة الورد
+    function buildRoseStage() {
+      const stage = document.getElementById("roseStage");
+      stage.querySelectorAll(".marker").forEach((m) => m.remove());
+      openedSet.clear();
+      updateProgress();
+
+      giftData.m.forEach((msg, index) => {
+        const btn = document.createElement("button");
+        btn.className = "marker";
+        btn.textContent = "❤";
+        btn.style.top = markerPositions[index].top;
+        btn.style.left = markerPositions[index].left;
+        btn.style.transf
