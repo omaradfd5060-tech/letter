@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرامي | رسالة خاصة ليكي ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #16060d;
+      --bg-mid: #2c0b1a;
+      --rose-gold: #f3c6b6;
+      --rose-glow: #ff4d7d;
+      --gold: #e6b97a;
+      --card-bg: rgba(34, 9, 20, 0.9);
+      --border-soft: rgba(243, 198, 182, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3d0e24 0%, var(--bg-mid) 42%, var(--bg-dark) 100%);
+      color: #fff5f2;
+      overflow-x: hidden;
+      padding: 78px 18px 32px;
+    }
+
+    .top-brand-name {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 30;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--rose-gold);
+      text-shadow: 0 0 18px rgba(255, 77, 125, 0.65), 0 2px 6px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .box {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 77, 125, 0.14);
+      display: none;
+    }
+
+    .box.active {
+      display: block;
+      animation: fadeIn 0.45s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: 2.15rem; }
+    h2 { font-size: 1.65rem; }
+
+    .subtitle {
+      text-align: center;
+      color: #f4d6dc;
+      font-size: 1.2rem;
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--border-soft);
+      background: rgba(14, 3, 9, 0.75);
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--rose-glow);
+      box-shadow: 0 0 16px rgba(255, 77, 125, 0.25);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .msg-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(243, 198, 182, 0.2);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #c93765, #ff6b93);
+      color: #fff;
+      padding: 2px 12px;
+      border-radius: 99px;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #b82958, #ff4d7d, #e6a98a);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 77, 125, 0.35);
+    }
+
+    .out-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(230, 185, 122, 0.09);
+      border: 1px dashed var(--gold);
+      text-align: center;
+    }
+
+    .out-box input {
+      direction: ltr;
+      text-align: left;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sec {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--rose-gold);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .lock-box {
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .seal {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff6c96, #9b133d 72%, #5e0823 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: 0 0 32px rgba(255, 77, 125, 0.5);
+    }
+
+    .hint {
+      color: var(--rose-gold);
+      font-size: 1.25rem;
+      margin: -4px 0 16px;
+    }
+
+    .err {
+      color: #ff9bb3;
+      font-size: 1.15rem;
+      min-height: 26px;
+      margin-top: 10px;
+    }
+
+    .stage {
+      position: relative;
+      height: 390px;
+      border-radius: 24px;
+      background: radial-gradient(circle at center, rgba(190, 42, 85, 0.35), rgba(20, 4, 12, 0.96) 75%);
+      border: 1px solid rgba(243, 198, 182, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .bouquet {
+      font-size: 9rem;
+      user-select: none;
+    }
+
+    .dot {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--rose-gold);
+      background: radial-gradient(circle at 30% 30%, #ff5c8a, #8d1339);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 77, 125, 0.65);
+    }
+
+    .dot.done {
+      background: linear-gradient(135deg, #d4a36a, #f3d2a2);
+      color: #3a0d1c;
+      border-color: #fff5e6;
+    }
+
+    .progress {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 2, 6, 0.82);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+    }
+
+    .modal-inner {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(160deg, #320c1d, #18050d);
+      border: 1px solid var(--rose-gold);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .modal-inner p {
+      font-size: 1.5rem;
+      line-height: 1.85;
+      margin: 14px 0 20px;
+    }
+
+    .letter {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 185, 122, 0.35);
+    }
+
+    .letter p {
+      font-size: 1.6rem;
+      line-height: 2;
+      white-space: pre-wrap;
+      margin-bottom: 18px;
+    }
+
+    .sig {
+      font-size: 1.9rem;
+      color: var(--gold);
+    }
+
+    @media (max-width: 520px) {
+      .top-brand-name { top: 14px; right: 18px; font-size: 1.85rem; }
+      .stage { height: 340px; }
+      .bouquet { font-size: 7.2rem; }
+      .dot { width: 44px; height: 44px; font-size: 1.15rem; }
+      h1 { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-brand-name">مرامي</div>
+
+  <!-- 1. شاشة التعديل قبل التوليد -->
+  <div class="box" id="setupBox">
+    <h1>عدّل رسايلك الأول 🌹</h1>
+    <p class="subtitle">اكتب الباسورد والـ 7 رسايل الصغيرة ورسالتك الكبيرة، وبعدها اضغط توليد لينك الهدية</p>
+
+    <label for="cfgPass">الباسورد (تاريخ تعارفكم):</label>
+    <input id="cfgPass" value="02/01/2026" />
+
+    <label>الـ 7 رسائل الصغيرة:</label>
+    <div class="grid" id="msgsGrid"></div>
+
+    <label for="cfgFinal">الرسالة الكبيرة اللي بتظهر في الآخر:</label>
+    <textarea id="cfgFinal">كل يوم بيعدي وإنتي معايا بتأكد إنك أجمل صدفة حصلتلي في حياتي... بحبك أكتر من أي كلام يتقال.</textarea>
+
+    <label for="cfgName">اسمك (توقيعك تحت الرسالة):</label>
+    <input id="cfgName" value="حبيبك" />
+
+    <button class="btn" id="genBtn">توليد لينك الهدية 💌</button>
+
+    <div class="out-box" id="outBox">
+      <div style="color: var(--gold); font-size: 1.2rem;">اللينك جاهز — انسخه وابعتهولها:</div>
+      <input id="outUrl" readonly />
+      <div class="actions">
+        <button class="btn-sec" id="copyBtn">نسخ اللينك 📋</button>
+        <button class="btn-sec" id="goBtn">فتح الهدية ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. شاشة القفل -->
+  <div class="box lock-box" id="lockBox">
+    <div class="seal">💌</div>
+    <h1>مفاجأة خاصة ليكي</h1>
+    <p class="subtitle">في كلام من القلب مستنيكي جوه...</p>
+    <input id="passInp" type="password" placeholder="••••••" style="text-align:center; font-size:1.45rem;" />
+    <div class="hint">اكتبي الباس يقلب بابا</div>
+    <button class="btn" id="unlockBtn">افتحي الرسالة ❤️</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <!-- 3. شاشة الورد والـ 7 علامات -->
+  <div class="box" id="roseBox">
+    <h1>سبع رسايل من قلبي ليكي 🌹</h1>
+    <div class="progress" id="prog">فتحتي 0 من 7 رسايل</div>
+    <div class="stage" id="stage">
+      <div class="bouquet">💐</div>
+    </div>
+  </div>
+
+  <!-- 4. شاشة الرسالة الكبيرة -->
+  <div class="box" id="finalBox">
+    <h1>من قلبي ليكي ❤️</h1>
+    <div class="letter">
+      <p id="finalP"></p>
+      <div class="sig" id="finalS"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الرسالة الصغيرة -->
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <h2 id="mTitle">رسالة 1</h2>
+      <p id="mBody"></p>
+      <button class="btn" id="mClose">حفظتها في قلبي ✨</button>
+    </div>
+  </div>
+
+  <script>
+    const defaults = [
+      "أول ما شوفتك عرفت إن يومي بقى ليه طعم تاني.",
+      "ضحكتك هي أحلى حاجة ممكن أسمعها.",
+      "وجودك جنبي مخليني دايماً مطمن.",
+      "بحب تفاصيلك الصغيرة اللي محدش بياخد باله منها.",
+      "كل ذكرى لينا سوا محفوظة في قلبي.",
+      "إنتي مش بس حبيبتي، إنتي صاحبتي وسندي.",
+      "وعد مني أفضل أحاول أسعدك دايماً."
+    ];
+
+    const pos = [
+      [11, 50], [24, 20], [24, 80], [52, 12], [52, 88], [80, 28], [80, 72]
+    ];
+
+    const grid = document.getElementById("msgsGrid");
+    for (let i = 0; i < 7; i++) {
+      grid.innerHTML += `
+        <div class="msg-card">
+          <span class="badge">رسالة رقم ${i + 1}</span>
+          <textarea id="m${i}">${defaults[i]}</textarea>
+        </div>
+      `;
+    }
+
+    function show(id) {
+      ["setupBox", "lockBox", "roseBox", "finalBox"].forEach((x) => {
+        document.getElementById(x).classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+    }
+
+    let gift = null;
+    let opened = new Set();
+
+    document.getElementById("genBtn").onclick = () => {
+      const data = {
+        p: document.getElementById("cfgPass").value.trim() || "02/01/2026",
+        m: Array.from({ length: 7 }, (_, i) => document.getElementById("m" + i).value.trim() || defaults[i]),
+        f: document.getElementById("cfgFinal").value.trim() || "بحبك ❤️",
+        s: document.getElementById("cfgName").value.trim() || "حبيبك"
+      };
+      const encoded = encodeURIComponent(JSON.stringify(data));
+      const base = window.location.href.split("#")[0];
+      const url = `${base}#g=${encoded}`;
+      document.getElementById("outUrl").value = url;
+      document.getElementById("outBox").style.display = "block";
+    };
+
+    document.getElementById("copyBtn").onclick = () => {
+      const inp = document.getElementById("outUrl");
+      inp.select();
+      navigator.clipboard?.writeText(inp.value);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "تم النسخ ✅";
+      setTimeout(() => (btn.textContent = "نسخ اللينك 📋"), 1800);
+    };
+
+    document.getElementById("goBtn").onclick = () => {
+      window.location.href = document.getElementById("outUrl").value;
+      window.location.reload();
+    };
+
+    function unlock() {
+      const val = document.getElementById("passInp").value.trim();
+      if (gift && val === gift.p) {
+        document.getElementById("err").textContent = "";
+        buildStage();
+        show("roseBox");
+      } else {
+        document.getElementById("err").textContent = "الباسورد غلط.. جربي تاني يقلب بابا ❤️";
+      }
+    }
+
+    document.getElementById("unlockBtn").onclick = unlock;
+    document.getElementById("passInp").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    function buildStage() {
+      const stage = document.getElementById("stage");
+      stage.querySelectorAll(".dot").forEach((d) => d.remove());
+      opened.clear();
+      document.getElementById("prog").textContent = "فتحتي 0 من 7 رسايل";
+
+      gift.m.forEach((msg, i) => {
+        const b = document.createElement("button");
+        b.className = "dot";
+        b.textContent = "❤";
+        b.style.top = pos[i][0] + "%";
+        b.style.left = pos[i][1] + "%";
+        b.style.transform = "translate(-50%, -50%)";
+        b.onclick = () => {
+          opened.add(i);
+          b.classList.add("done");
+          b.textContent = "✓";
+          document.getElementById("prog").textContent = `فتحتي ${opened.size} من 7 رسايل`;
+          document.getElementById("mTitle").textContent = `رسالة رقم ${i + 1} 💌`;
+          document.getElementById("mBody").textContent = msg;
+          document.getElementById("modal").style.display = "flex";
+        };
+        stage.appendChild(b);
+      });
+    }
+
+    document.getElementById("mClose").onclick = () => {
+      document.getElementById("modal").style.display = "none";
+      if (opened.size === 7) {
+        document.getElementById("finalP").textContent = gift.f;
+        document.getElementById("finalS").textContent = "— " + gift.s;
+        show("finalBox");
+      }
+    };
+
+    const h = window.location.hash || "";
+    if (h.startsWith("#g=")) {
+      try {
+        gift = JSON.parse(decodeURIComponent(h.slice(3)));
+        if (gift && gift.p && Array.isArray(gift.m)) {
+          show("lockBox");
+        } else {
+          show("setupBox");
+        }
+      } catch {
+        show("setupBox");
+      }
+    } else {
+      show("setupBox");
+    }
+  </script>
+</body>
+</html>
